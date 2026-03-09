@@ -1,0 +1,22 @@
+services:
+  oracledb:
+    image: container-registry.oracle.com/database/express
+    container_name: Oracle_Bamboo_central
+    environment:
+      ORACLE_PWD: "system1234"
+      ORACLE_CHARACTERSET: "AL32UTF8"
+    ports:
+      - "1521:1521"
+      - "5500:5500"
+    volumes:
+      - ./oracle-data:/opt/oracle/oradata
+    #   - ./scripts/script_create_schema.sql:/tmp/script_create_schema.sql
+    networks:
+      - bamboo-central-net
+    restart: unless-stopped
+networks:
+  bamboo-central-net:
+    external: true
+
+# docker network create bamboo-central-net
+# sqlplus system/system1234

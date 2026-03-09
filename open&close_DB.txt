@@ -1,0 +1,15 @@
+Step 1: ตรวจสอบและเปิดโหมดความปลอดภัย (Archivelog)
+โดยปกติ Oracle จะถูกตั้งค่าเป็น NOARCHIVELOG (ถ้าพังจะกู้คืนได้แค่เท่าที่ Backup ล่าสุด) เราต้องเปลี่ยนเป็น ARCHIVELOG เพื่อให้กู้คืนได้จนถึง "วินาทีสุดท้าย"
+
+เช็คสถานะปัจจุบัน: (ต้องทำที่ CDB และใช้สิทธิ์ SYSDBA)
+
+CONN / AS SYSDBA
+ARCHIVE LOG LIST;
+ถ้าขึ้นว่า No Archive Mode เราต้องเปลี่ยนมันครับ
+
+วิธีเปิด (ต้องปิดและเปิด DB ใหม่):
+
+SHUTDOWN IMMEDIATE;
+STARTUP MOUNT;
+ALTER DATABASE ARCHIVELOG;
+ALTER DATABASE OPEN;
